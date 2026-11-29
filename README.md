@@ -41,7 +41,11 @@ NEXT_PUBLIC_API_TOKEN=
 yarn dev
 ```
 
-The app runs at http://localhost:3000. Other scripts: `yarn build`, `yarn start`, `yarn lint`, `yarn test`, `yarn storybook`, `yarn build-storybook`.
+The app runs at http://localhost:3000. Other scripts:
+- `yarn build` / `yarn start`: build and serve for production
+- `yarn lint`: run ESLint
+- `yarn test`: run Jest (`yarn test:watch` for watch mode)
+- `yarn storybook` / `yarn build-storybook`: run Storybook on port 6006 or build it
 
 ## Project Structure
 ```text
