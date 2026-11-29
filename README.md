@@ -1,4 +1,4 @@
-# Next.js Blog
+# Next.js Strapi Blog
 
 Blog front end that reads posts, authors and categories from a Strapi REST API. It uses each Next.js rendering mode where it fits: static generation with revalidation for the home and post pages, and server-side rendering for category pages.
 
@@ -24,8 +24,8 @@ Blog front end that reads posts, authors and categories from a Strapi REST API. 
 
 ### Installation
 ```bash
-git clone git@github.com:IgrPhillipe/nextjs-blog.git
-cd nextjs-blog
+git clone git@github.com:IgrPhillipe/nextjs-strapi-blog.git
+cd nextjs-strapi-blog
 yarn install
 ```
 
