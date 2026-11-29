@@ -1,38 +1,59 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js Blog
+
+Blog front end that reads posts, authors and categories from a Strapi REST API. It uses each Next.js rendering mode where it fits: static generation with revalidation for the home and post pages, and server-side rendering for category pages.
+
+## Features
+- Home page with a featured post, the post list and category tabs, statically generated and revalidated every 30 seconds
+- Post pages by slug, pre-rendered with `getStaticPaths` (fallback enabled) and revalidated every 30 seconds
+- Category pages rendered on each request, filtering posts by category name
+- Strapi requests through an axios client with a bearer token, with sort, filter and populate parameters
+- Responsive header and a custom 404 page
+- Header unit tests with Jest and Testing Library, API mocks with MSW, and Storybook stories
+
+## Tech Stack
+- **Frontend:** Next.js 12 (Pages Router), React 18, TypeScript 5, Tailwind CSS 3
+- **Backend:** Strapi REST API (external), axios
+- **Testing:** Jest, Testing Library, MSW, Storybook 7
+- **Tooling:** ESLint, Prettier, Yarn
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js, Yarn
+- A running Strapi instance with `posts` and `categories` collections, and an API token
 
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+git clone git@github.com:IgrPhillipe/nextjs-blog.git
+cd nextjs-blog
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file with the Strapi API URL and token:
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_API_TOKEN=
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+### Running
+```bash
+yarn dev
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+The app runs at http://localhost:3000. Other scripts: `yarn build`, `yarn start`, `yarn lint`, `yarn test`, `yarn storybook`, `yarn build-storybook`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Project Structure
+```text
+src/
+  pages/        Routes (home, post/[slug], category/[name], 404) and Strapi request functions in pages/api
+  containers/   Home page container
+  components/   Header, posts, tabs and page layout
+  domain/       Strapi, post, author, category and cover types
+  helpers/      Strapi filter formatting and URL helpers
+  mocks/        MSW handlers and mock data
+  stories/      Storybook stories
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Context
+Built in April 2023.
